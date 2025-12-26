@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calon Santri - Pondok Tahfidz Miftahun Najah</title>
+    <link rel="stylesheet" href="../Css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <div class="profile-section">
+          <div class="avatar">AP</div>
+          <h2>Ahmad Paris</h2>
+        </div>
+
+        <nav class="nav-menu">
+          <a href="#" class="nav-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Progres Santri</span>
+          </a>
+          <a href="#" class="nav-item">
+            <i class="fas fa-chart-bar"></i>
+            <span>Kinerja Pembimbing</span>
+          </a>
+          <a href="#" class="nav-item">
+            <i class="fas fa-users-cog"></i>
+            <span>Penetapan Pembimbing</span>
+          </a>
+          <a href="kategori.html" class="nav-item">
+            <i class="fas fa-folder-open"></i>
+            <span>Kategori</span>
+          </a>
+          <a href="#" class="nav-item active" onclick="setActive(this)">
+            <i class="fas fa-user-plus"></i>
+            <span>Calon Santri</span>
+          </a>
+        </nav>
+
+        <div class="logout-section">
+          <a href="#" class="nav-item" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Log Out</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <header>
+          <button id="sidebarToggle" class="sidebar-toggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="school-logo"></div>
+          <h1>Pondok Tahfidz Miftahun Najah</h1>
+        </header>
+
+        <div class="content-wrapper">
+          <div id="tableView" class="view-section">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <h2>Penetapan Penguji</h2>
+              <button class="btn-save" onclick="addStudentManual()">
+                <i class="fas fa-plus"></i> Tambah Santri
+              </button>
+            </div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Calon Santri</th>
+                    <th>Jenis Kelamin</th>
+                    <th>Penguji</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+              <div id="emptyState" class="empty-state" style="display: none">
+                Belum ada data calon santri
+              </div>
+            </div>
+
+            <div class="pagination">
+              <button class="page-btn">
+                <i class="fas fa-caret-left"></i>
+              </button>
+              <span class="page-number">1</span>
+              <button class="page-btn">
+                <i class="fas fa-caret-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="detailView" class="view-section" style="display: none">
+            <div class="breadcrumb-header">
+              <a href="#" onclick="showTable()" class="back-btn"
+                ><i class="fas fa-arrow-left"></i
+              ></a>
+              <h2 class="detail-title">Detail Calon Santri</h2>
+            </div>
+
+            <div class="detail-card">
+              <div class="detail-label">Nama</div>
+              <div class="detail-separator">:</div>
+              <div id="detailNama" class="detail-value"></div>
+
+              <div class="detail-label">Jenis Kelamin</div>
+              <div class="detail-separator">:</div>
+              <div id="detailGender" class="detail-value"></div>
+
+              <div class="detail-label">Hasil Placement Test</div>
+              <div class="detail-separator">:</div>
+              <div id="detailHasil" class="detail-value">-</div>
+
+              <div class="detail-label">Nama Penguji</div>
+              <div class="detail-separator">:</div>
+              <div id="detailPenguji" class="detail-value"></div>
+
+              <div class="detail-label">Tgl Daftar</div>
+              <div class="detail-separator">:</div>
+              <div id="detailTanggal" class="detail-value">26 Januari 2025</div>
+            </div>
+
+            <div style="margin-top: 20px; text-align: right">
+              <button class="btn-save" onclick="openAssignModal()">
+                <i class="fas fa-plus"></i> Tetapkan Penguji
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Tambah Penguji</h3>
+          <button class="close-btn" onclick="closeModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="assignForm">
+            <input type="hidden" id="studentId" />
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nama Calon Santri</label>
+                <input
+                  type="text"
+                  id="modalNama"
+                  readonly
+                  style="background-color: #e5e7eb"
+                />
+              </div>
+              <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <input
+                  type="text"
+                  id="modalGender"
+                  readonly
+                  style="background-color: #e5e7eb"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Nama Penguji</label>
+              <div class="custom-dropdown" id="dropdownContainer">
+                <div class="dropdown-selected" id="dropdownHeader">
+                  <span id="selectedPengujiText">Pilih Penguji</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="dropdown-options" id="dropdownList"></div>
+                <input type="hidden" id="modalPenguji" />
+              </div>
+              <small class="error-text" id="errorPenguji"
+                >Nama penguji tidak boleh kosong</small
+              >
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeModal()">
+            <i class="fas fa-times"></i> Batal
+          </button>
+          <button class="btn-save" onclick="saveAssignment()">
+            <i class="fas fa-save"></i> Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="successModal" class="modal-overlay" style="z-index: 2000">
+      <div class="success-card">
+        <div class="success-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <h3>Penguji Berhasil<br />Ditetapkan</h3>
+      </div>
+    </div>
+
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+    <script src="../Js/calon-santri.js"></script>
+  </body>
+</html>
